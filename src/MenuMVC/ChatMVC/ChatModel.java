@@ -13,9 +13,5 @@ public class ChatModel {
     ObservableList<StringProperty> messages = FXCollections.observableArrayList();
 
     public ChatModel(){
-        chatUsers.add("Torkil");
-        chatUsers.add("Niels");
-        chatUsers.add("Andreas");
-        chatUsers.add("Tóra");
     }
 }

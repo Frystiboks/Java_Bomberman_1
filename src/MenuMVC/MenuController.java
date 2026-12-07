@@ -34,9 +34,12 @@ public class MenuController {
         this.view = new MenuViewBuilder(menuModel, mainMenu.getView());
         this.settings = new SettingsController(
             this::setBg,
-            () -> view.setMenu(mainMenu.getView()));
+            () -> view.setMenu(mainMenu.getView()),
+            this::setArena
+        );
         this.chat = new ChatController(
-            () -> view.setMenu(mainMenu.getView()));
+            () -> view.setMenu(mainMenu.getView()),
+            x -> view.setMenu(x));
         
         menuModel.game.setMainMenu(() -> view.setMenu(mainMenu.getView()));
 
@@ -58,5 +61,15 @@ public class MenuController {
         if (n <= 2 && n >= 0 ){
         view.setBg(menuModel.bg[n]);
         }
+    }
+
+    public void setArena(int n){
+        if (n <= 2 && n >= 0 ){
+            menuModel.game.setArena(n);
+        }
+    }
+
+    public void close(){
+        chat.close();
     }
 }

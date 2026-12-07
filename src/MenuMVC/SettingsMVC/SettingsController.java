@@ -12,8 +12,8 @@ public class SettingsController {
      * @param setBg sets the background image
      * @param setMenu sets the menu region
      */
-    public SettingsController(IntConsumer setBg, Runnable setMenu){
-        this.view = new SettingsViewBuilder(setBg, setMenu);
+    public SettingsController(IntConsumer setBg, Runnable setMenu, IntConsumer setArena){
+        this.view = new SettingsViewBuilder(setBg, setMenu, setArena);
         
     }
     /**

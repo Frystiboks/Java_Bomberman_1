@@ -36,10 +36,12 @@ public class GameModel {
 
     private ArrayList<Player> players = new ArrayList<>();
 
+    public int arenaType = 0;
+
     public GameModel(){
         this.board = new BoardController(entitiesToRemove, entitiesToAdd);
 
-        boardGenerator = new BoardGenerator(this.board);
+        boardGenerator = new BoardGenerator(this.board, arenaType);
         boardGenerator.generate(entities, players);
 
         players.add(new Player(boardGenerator.getPlayer1SpawnPosition(), "player1", board, 0));

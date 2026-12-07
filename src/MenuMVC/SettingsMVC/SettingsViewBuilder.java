@@ -14,11 +14,13 @@ public class SettingsViewBuilder {
     private Button back = new Button("Back");
 
     private final IntConsumer setBg;
+    private final IntConsumer setArena;
     private final Runnable setMenu;
     
-    SettingsViewBuilder(IntConsumer setBg, Runnable setMenu){
+    SettingsViewBuilder(IntConsumer setBg, Runnable setMenu, IntConsumer setArena){
         this.setBg = setBg;
         this.setMenu = setMenu;
+        this.setArena = setArena;
     }
 
     /**
@@ -50,6 +52,14 @@ public class SettingsViewBuilder {
 
             if (selectedIndex >= 0) {
                 setBg.accept(selectedIndex);
+            }
+        });
+
+        arenaDropdown.setOnAction(_ -> {
+            int selectedIndex = arenaDropdown.getSelectionModel().getSelectedIndex();
+
+            if (selectedIndex >= 0) {
+                setArena.accept(selectedIndex);
             }
         });
 

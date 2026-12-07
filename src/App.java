@@ -7,6 +7,7 @@ import javafx.stage.Stage;
 
 
 public class App extends Application{
+    MenuController controller;
     public static void main(String[] args) throws Exception {
         launch();
     }
@@ -20,8 +21,8 @@ public class App extends Application{
 
 
         Scene scene = new Scene(new Group(), width, height);
-        MenuController menuController = new MenuController(scene);
-        Region ROOT = menuController.getView();
+        controller = new MenuController(scene);
+        Region ROOT = controller.getView();
 
         scene.setRoot(ROOT);
         // Put a title on the window
@@ -29,5 +30,11 @@ public class App extends Application{
         stage.setScene(scene);
         stage.show();
         
+    }
+
+
+    @Override
+    public void stop() {
+        controller.close();
     }
 }

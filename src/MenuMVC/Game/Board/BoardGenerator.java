@@ -12,13 +12,14 @@ public class BoardGenerator {
 
     private final int GRID_SIZE;
     private final int TILE_SIZE;
-
+    private int arenaType;
     private BoardController board;
 
-    public BoardGenerator(BoardController board) {
+    public BoardGenerator(BoardController board, int arenaType) {
         this.board = board;
         GRID_SIZE = board.getGridSize();
         TILE_SIZE = board.getTILE_SIZE();
+        this.arenaType = arenaType;
 
     }
 

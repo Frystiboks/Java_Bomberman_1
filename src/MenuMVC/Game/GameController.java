@@ -104,7 +104,7 @@ public class GameController {
         List<Future<Boolean>> futures = new ArrayList<>();
 
         for (Entity entity2 : model.entities) {
-            //Future
+            //Checks are read only so they should be thread safe
             Future<Boolean> future = collisionExecutor.submit(() -> {
                     if (entity2 != player &&
                         entity2.isInside(player.getNextPosition(dt))) {
@@ -283,5 +283,8 @@ public class GameController {
         gameExecutor.shutdownNow();
     }
 
-
+    public void setArena(int n){
+        model.arenaType = n;
+        System.out.println("arena set to : " + model.arenaType);
+    }
 }

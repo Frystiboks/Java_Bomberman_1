@@ -2,11 +2,25 @@
 "configurations":
     [
         {
-        "type": "java",
-        "name": "Launch App",
-        "request": "launch",
-        "mainClass": "App",
-        "vmArgs": "--module-path \"C:\\Program Files\\Java\\javafx-sdk-27.0.1\\lib\" --add-modules javafx.controls,javafx.fxml"
+            "type": "java",
+            "name": "Client",
+            "request": "launch",
+            "mainClass": "Client",
+            "projectName": "Bomberman_2672896f"
+        },
+        {
+            "type": "java",
+            "name": "Server",
+            "request": "launch",
+            "mainClass": "Server",
+            "projectName": "Bomberman_2672896f"
+        },
+        {
+            "type": "java",
+            "name": "Launch App",
+            "request": "launch",
+            "mainClass": "App",
+            "vmArgs": "--module-path \"C:\\Program Files\\Java\\javafx-sdk-27.0.1\\lib\" --add-modules javafx.controls,javafx.fxml"
         }
     ]
 }
