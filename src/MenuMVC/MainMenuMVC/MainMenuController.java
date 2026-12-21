@@ -1,7 +1,5 @@
 package MenuMVC.MainMenuMVC;
 
-import javafx.scene.Scene;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Region;
 
 public class MainMenuController {

@@ -1,12 +1,11 @@
 package MenuMVC.Game.Canvas;
 
 import java.util.ArrayList;
-import java.util.function.Consumer;
 
+import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Entities.Entity;
 import MenuMVC.Game.Entities.Player;
 import MenuMVC.Game.Utilities.GameResult;
-import MenuMVC.Game.Utilities.PlayerControls;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Region;
 
@@ -26,8 +25,12 @@ public class CanvasController {
         return view.getGc();
     }
 
-    public void drawCanvas(ArrayList<Entity> entities, ArrayList<Player> players){
-        view.drawCanvas(entities, players);
+    public void drawCanvas(ArrayList<Entity> entities, ArrayList<Player> players, double dt){
+        view.drawCanvas(entities, players, dt);
+    };
+
+    public void drawCanvas(AnimationContainer animations, double dt){
+        view.drawCanvas(animations, dt);
     };
 
     public void drawGameOver(GameResult gameResult){

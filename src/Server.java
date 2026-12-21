@@ -106,7 +106,4 @@ public class Server {
         }
     }
 
-    private void broadcaster(){
-
-    }
 }

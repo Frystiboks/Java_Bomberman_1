@@ -3,8 +3,6 @@ package MenuMVC.Game.Entities;
 import MenuMVC.Game.GameModel;
 import MenuMVC.Game.Utilities.Dimension;
 import MenuMVC.Game.Utilities.Position;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 
 public class IndestructibleWall extends Entity{
 

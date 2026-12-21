@@ -11,9 +11,9 @@ public class Explosion extends Entity implements TimedEntity{
     private double timeRemaining;
 
     public Explosion(Position position) {
-        super.image = GameModel.explosion;
+        super.image = null;
         super.dimension = new Dimension(position, 32, 32);
-        timeRemaining = 1.0;
+        this.timeRemaining = 1.0;
     }
 
     @Override

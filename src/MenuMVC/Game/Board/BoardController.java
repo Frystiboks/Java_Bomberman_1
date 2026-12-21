@@ -2,16 +2,16 @@ package MenuMVC.Game.Board;
 
 import java.util.ArrayList;
 
+import MenuMVC.Game.Animations.Animatable;
+import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Entities.Entity;
 import MenuMVC.Game.Utilities.Position;
 
 public class BoardController {
     private BoardModel model;
 
-    public BoardController(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd){
-        this.model = new BoardModel();
-        model.entitiesToAdd = entitiesToAdd;
-        model.entitiesToRemove = entitiesToRemove;
+    public BoardController(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations){
+        this.model = new BoardModel(entitiesToRemove, entitiesToAdd, animations);
     }
 
     public void placeEntity(Entity entity) {
@@ -87,6 +87,10 @@ public class BoardController {
 
     public ArrayList<Entity> getEntitiesToRemove(){
         return model.entitiesToRemove;
+    }
+
+    public AnimationContainer<Animatable> getAnimations(){
+        return model.animations;
     }
 
     public int getTILE_SIZE(){

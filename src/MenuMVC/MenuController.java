@@ -1,6 +1,5 @@
 package MenuMVC;
 
-import MenuMVC.Game.Canvas.CanvasController;
 import MenuMVC.ChatMVC.ChatController;
 import MenuMVC.MainMenuMVC.MainMenuController;
 import MenuMVC.SettingsMVC.SettingsController;

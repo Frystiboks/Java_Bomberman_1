@@ -2,7 +2,6 @@ package MenuMVC.Game.Entities;
 
 import java.util.ArrayList;
 
-import MenuMVC.Game.GameModel;
 import MenuMVC.Game.Board.BoardController;
 import MenuMVC.Game.Utilities.Dimension;
 import MenuMVC.Game.Utilities.Position;
@@ -16,7 +15,7 @@ public class Bomb extends Entity implements TimedEntity{
     private final Runnable regenerateBomb;
 
     public Bomb(Position position, BoardController board, Runnable regenerateBomb, int bombSize) {
-        super.image = GameModel.bomb;
+        super.image = null;
         super.dimension = new Dimension(position, 24, 24);
         this.board = board;
         this.timeRemaining = 5.0;
@@ -32,6 +31,7 @@ public class Bomb extends Entity implements TimedEntity{
     @Override
     public void tick(double dt) {
         timeRemaining += -dt;
+        System.out.println("Bomb time remaining: " + timeRemaining);
     }
 
     @Override

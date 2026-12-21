@@ -1,8 +1,7 @@
 package MenuMVC.Game.Entities;
 
-import MenuMVC.Game.Canvas.CanvasController;
 import MenuMVC.Game.Utilities.Dimension;
-import MenuMVC.Game.Utilities.Position;
+import MenuMVC.Game.Utilities.ImageStride;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -14,6 +13,7 @@ public abstract class Entity {
     //protected Position position;
     protected Dimension dimension;
     protected Image image;
+    private ImageStride imageStride;
     //public Color background;
 
     public Entity() {
@@ -58,7 +58,10 @@ public abstract class Entity {
         return false;
     }
 
-    public void renderOn(GraphicsContext gc){
+    public void renderOn(GraphicsContext gc, double dt){
+        if (image == null) {
+            return;
+        }
         gc.drawImage(image, dimension.getX(), dimension.getY(), dimension.getWidth(), dimension.getHeight());
     }
 }

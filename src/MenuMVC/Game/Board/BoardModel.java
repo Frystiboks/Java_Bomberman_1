@@ -2,6 +2,8 @@ package MenuMVC.Game.Board;
 
 import java.util.ArrayList;
 
+import MenuMVC.Game.Animations.Animatable;
+import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Entities.Entity;
 
 public class BoardModel {
@@ -11,6 +13,13 @@ public class BoardModel {
     private Entity[][] boardEntities = new Entity[GRID_SIZE][GRID_SIZE]; 
     public ArrayList<Entity> entitiesToRemove;
     public ArrayList<Entity> entitiesToAdd;
+    public AnimationContainer<Animatable> animations;
+
+    public BoardModel(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations){
+        this.entitiesToAdd = entitiesToAdd;
+        this.entitiesToRemove = entitiesToRemove;
+        this.animations = animations;
+    }
 
     public Entity[][] getBoardEntities() {
         return boardEntities;

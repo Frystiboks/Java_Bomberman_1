@@ -1,25 +1,18 @@
 package MenuMVC.Game.Canvas;
 
 import java.util.ArrayList;
-import java.util.function.Consumer;
-import java.util.function.IntConsumer;
 
+import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Entities.Entity;
 import MenuMVC.Game.Entities.Player;
 import MenuMVC.Game.Utilities.GameResult;
-import MenuMVC.Game.Utilities.PlayerControls;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.geometry.Insets;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -114,16 +107,20 @@ public class CanvasViewBuilder {
     }
 
 
-    public void drawCanvas(ArrayList<Entity> entities, ArrayList<Player> players){
+    public void drawCanvas(ArrayList<Entity> entities, ArrayList<Player> players, double dt){
         gc.setFill(Color.GREEN);
         gc.fillRect(0, 0, canvas.widthProperty().get(), canvas.widthProperty().get());
         
         for (Entity entity : entities) {
-            entity.renderOn(gc);
+            entity.renderOn(gc, dt);
         }
         for (Player player : players) {
-            player.renderOn(gc);
+            player.renderOn(gc, dt);
         }
+    }
+
+    public void drawCanvas(AnimationContainer animations, double dt){
+        animations.renderAnimation(gc, dt);
     }
 
     public void drawGameOver(GameResult result) {

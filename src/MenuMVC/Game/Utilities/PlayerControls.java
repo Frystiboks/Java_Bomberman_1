@@ -8,6 +8,7 @@ public class PlayerControls {
     private int velX = 0;
     private int velY = 0;
 
+
     public void setUp() {
         movingUp = true;
         updateVelocity();
