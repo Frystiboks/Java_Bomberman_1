@@ -54,7 +54,7 @@ public class Client {
         sendMsg(name + " has joined", MessageType.JOIN);
         System.out.println("connection established, waiting for msg");
         
-        
+        // listener thread that receives messages from the server
         Thread receiver = new Thread(() -> {while (!socket.isClosed()) {
             try {
                 Message receivedmsg = (Message)in.readObject();
@@ -89,7 +89,12 @@ public class Client {
         //socket.close();
     }
 
-
+/**
+ * sends a message to the server
+ * @param payLoad the string content being sent
+ * @param type  what type of message being sent
+ * @throws IOException
+ */
     public void sendMsg(String payLoad, MessageType type) throws IOException{
         if (type == MessageType.EXIT) {
             out.writeObject(new Message(payLoad, name, MessageType.EXIT));

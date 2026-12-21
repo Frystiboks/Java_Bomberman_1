@@ -26,6 +26,11 @@ public class DestructibleWall extends Entity{
         return true;
     }
 
+    /**
+     * The wall drops a powerup when it dies
+     * @param entitiesToAdd
+     * @param entitiesToRemove
+     */
     public void dropPowerUp(ArrayList<Entity> entitiesToAdd, ArrayList<Entity> entitiesToRemove) {
         if (Math.random() > 0.5) {
             return;

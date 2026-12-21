@@ -122,7 +122,8 @@ public class GameModel {
 
     public int arenaType = 0;
 
-    public GameModel(){
+    public GameModel(int arenaType){
+        this.arenaType = arenaType;
         this.board = new BoardController(entitiesToRemove, entitiesToAdd, animations);
 
         boardGenerator = new BoardGenerator(this.board, arenaType);

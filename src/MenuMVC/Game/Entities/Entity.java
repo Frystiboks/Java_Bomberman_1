@@ -56,6 +56,11 @@ public abstract class Entity {
         return false;
     }
 
+    /**
+     * Renders the static image of an entity
+     * @param gc graphics context
+     * @param dt Delta time the change in time. Used for longer lived animations that live inside the entity
+     */
     public void renderOn(GraphicsContext gc, double dt){
         if (image == null) {
             return;

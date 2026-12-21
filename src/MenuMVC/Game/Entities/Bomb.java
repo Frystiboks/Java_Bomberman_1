@@ -46,6 +46,11 @@ public class Bomb extends Entity implements TimedEntity{
         return false;
     }
 
+/**(non-Javadoc)
+ * The method activates the bomb and creates explosions in all the cardinal directions
+ * it then checks the board if any explosion hits a wall and stops prpopogating the explosion
+ * @see MenuMVC.Game.Entities.TimedEntity#activate(java.util.ArrayList, java.util.ArrayList, MenuMVC.Game.Animations.AnimationContainer)
+ */
     @Override
     public void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations) {
         // create new explosion and remove the bomb entity

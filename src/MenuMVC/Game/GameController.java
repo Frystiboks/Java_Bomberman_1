@@ -24,6 +24,7 @@ public class GameController {
     private GameResult gameResult;
     private ExecutorService gameExecutor;
     private ExecutorService collisionExecutor;
+    public int arenaType;
 
 
 
@@ -35,7 +36,7 @@ public class GameController {
     }
 
     public void initializeGameState(){
-        model = new GameModel();
+        model = new GameModel(arenaType);
         gameOver = false;
         gameResult = null;
         gameExecutor = Executors.newSingleThreadExecutor();
@@ -276,7 +277,7 @@ public class GameController {
     }
 
     public void setArena(int n){
-        model.arenaType = n;
-        System.out.println("arena set to : " + model.arenaType);
+        arenaType = n;
+        System.out.println("arena set to : " + arenaType);
     }
 }

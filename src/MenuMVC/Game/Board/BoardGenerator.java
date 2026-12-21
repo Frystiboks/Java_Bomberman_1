@@ -33,17 +33,31 @@ public class BoardGenerator {
                     y * TILE_SIZE
                 );
 
-                // Outer perimeter
+                // Outer perimeter is always indestructible
                 if (isPerimeter(x, y)) {
                     addIndestructibleWall(entities, position);
+                    continue;
                 }
 
-                // Interior checkerboard
-                else if (isCheckerboardWall(x, y)) {
+                // Arena 2: Checkerboard positions are empty
+                if (arenaType == 2 && isCheckerboardWall(x, y)) {
+                    continue;
+                }
+
+                // Arena 1: All internal walls are destructible
+                if (arenaType == 1) {
+                    if (!isSpawnArea(x, y)) {
+                        addDestructibleWall(entities, position);
+                    }
+                    continue;
+                }
+
+                // Arena 0 and Arena 2: Default checkerboard walls
+                if (isCheckerboardWall(x, y)) {
                     addIndestructibleWall(entities, position);
                 }
 
-                // Destructible walls
+                // Default destructible walls
                 else if (shouldPlaceCrate(x, y)) {
                     if (!isSpawnArea(x, y)) {
                         addDestructibleWall(entities, position);
