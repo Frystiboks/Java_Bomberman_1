@@ -2,6 +2,10 @@ package MenuMVC.Game.Entities;
 
 import java.util.ArrayList;
 
+import MenuMVC.Game.Animations.Animatable;
+import MenuMVC.Game.Animations.AnimationContainer;
+import MenuMVC.Game.Animations.CrumblingCrate;
+import MenuMVC.Game.Animations.ExplosionAnimation;
 import MenuMVC.Game.Board.BoardController;
 import MenuMVC.Game.Utilities.Dimension;
 import MenuMVC.Game.Utilities.Position;
@@ -43,7 +47,7 @@ public class Bomb extends Entity implements TimedEntity{
     }
 
     @Override
-    public void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd) {
+    public void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations) {
         // create new explosion and remove the bomb entity
         if (activated) {
             return;
@@ -58,22 +62,31 @@ public class Bomb extends Entity implements TimedEntity{
         int gridY = (int) gridPosition.getY();
 
         // Explosion at the bomb's location
+        Position position = board.getTilePosition(gridX, gridY);
+        Explosion explosion = new Explosion(position);
         entitiesToAdd.add(
-            new Explosion(board.getTilePosition(gridX, gridY))
+            explosion
         );
 
+        animations.add(new ExplosionAnimation(position.getX(), position.getY(), explosion.getDimension().getWidth(), explosion.getDimension().getHeight()));
+
+
         // Propagate in all four directions
-        createExplosions(entitiesToRemove, entitiesToAdd, gridX, gridY);
+        createExplosions(entitiesToRemove, entitiesToAdd, gridX, gridY, animations);
     }
 
-    private void createExplosions(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, int gridX, int gridY) {
+    private void createExplosions(ArrayList<Entity> entitiesToRemove,
+        ArrayList<Entity> entitiesToAdd,
+        int gridX, int gridY,
+        AnimationContainer<Animatable> animations) 
+        {
         int[][] directions = {
             { 0, -1 }, // Up
             { 0,  1 }, // Down
             {-1,  0 }, // Left
             { 1,  0 }  // Right
         };
-
+        Explosion explosion;
         for (int[] direction : directions) {
             for (int i = 1; i <= bombSize; i++) {
                 int x = gridX + direction[0] * i;
@@ -94,11 +107,19 @@ public class Bomb extends Entity implements TimedEntity{
 
                 Position position = board.getTilePosition(x, y);
 
-                entitiesToAdd.add(new Explosion(position));
+                explosion = new Explosion(position);
+                entitiesToAdd.add(explosion);
+                
+                animations.add(new ExplosionAnimation(position.getX(), position.getY(), explosion.getDimension().getWidth(), explosion.getDimension().getHeight()));
 
                 if (obstacle instanceof DestructibleWall) {
                     ((DestructibleWall)obstacle).dropPowerUp(entitiesToAdd, entitiesToRemove);
                     entitiesToRemove.add(obstacle);
+                    animations.add(new CrumblingCrate(
+                        obstacle.getDimension().getX(),
+                        obstacle.getDimension().getY(),
+                        obstacle.getDimension().getWidth(),
+                        obstacle.getDimension().getHeight()));
                     break;
                 }
             }
@@ -114,7 +135,7 @@ public class Bomb extends Entity implements TimedEntity{
     public void interact(Entity entity) {
         if (entity instanceof Explosion && !activated) {
             //blow up
-            activate(board.getEntitiesToRemove(), board.getEntitiesToAdd());
+            activate(board.getEntitiesToRemove(), board.getEntitiesToAdd(), board.getAnimations());
         }
     }
 }

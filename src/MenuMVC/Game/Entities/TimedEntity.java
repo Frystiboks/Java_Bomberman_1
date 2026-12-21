@@ -2,6 +2,9 @@ package MenuMVC.Game.Entities;
 
 import java.util.ArrayList;
 
+import MenuMVC.Game.Animations.Animatable;
+import MenuMVC.Game.Animations.AnimationContainer;
+
 public interface TimedEntity {
     double getTimeRemaining();
 
@@ -18,5 +21,5 @@ public interface TimedEntity {
     /**
      * Runs the timed effect once the entity expires.
      */
-    void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd);
+    void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations);
 }

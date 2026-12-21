@@ -14,7 +14,7 @@ public class BombAnimation implements Animatable{
 
     public BombAnimation(double x, double y, double width, double height){
         this.timerRemaining = 5;
-        animation = new ImageStride(timerRemaining/5, GameModel.bomb, false);
+        animation = new ImageStride(timerRemaining/GameModel.bomb.length, GameModel.bomb, false);
         this.x = x;
         this.y = y;
         this.width = width;

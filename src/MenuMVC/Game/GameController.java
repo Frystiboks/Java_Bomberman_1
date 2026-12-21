@@ -205,7 +205,7 @@ public class GameController {
         for (TimedEntity entity : model.getTimedEntities()) {
             entity.tick(dt);
             if (entity.isExpired()) {
-                entity.activate(model.getEntitiesToRemove(), model.getEntitiesToAdd());
+                entity.activate(model.getEntitiesToRemove(), model.getEntitiesToAdd(), model.getAnimations());
             }
         }
         model.getAnimations().tick(dt);

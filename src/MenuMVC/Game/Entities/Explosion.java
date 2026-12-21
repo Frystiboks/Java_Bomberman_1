@@ -3,6 +3,8 @@ package MenuMVC.Game.Entities;
 import java.util.ArrayList;
 
 import MenuMVC.Game.GameModel;
+import MenuMVC.Game.Animations.Animatable;
+import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Utilities.Dimension;
 import MenuMVC.Game.Utilities.Position;
 
@@ -35,7 +37,7 @@ public class Explosion extends Entity implements TimedEntity{
     }
 
     @Override
-    public void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd) {
+    public void activate(ArrayList<Entity> entitiesToRemove, ArrayList<Entity> entitiesToAdd, AnimationContainer<Animatable> animations) {
         entitiesToRemove.add(this);
     }
 
