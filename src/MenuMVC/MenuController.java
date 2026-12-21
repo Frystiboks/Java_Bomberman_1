@@ -22,9 +22,6 @@ public class MenuController {
      */
     public MenuController(Scene scene){
         this.menuModel = new MenuModel();
-        
-        //this.canvas = new CanvasController(
-          //  () -> view.setMenu(mainMenu.getView()));
         this.mainMenu = new MainMenuController(
             () -> view.setMenu(settings.getView()),
             () -> view.setMenu(chat.getView()),

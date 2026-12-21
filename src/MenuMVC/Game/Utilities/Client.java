@@ -75,13 +75,11 @@ public class Client {
                 }
                 System.out.println("server received msg: " + receivedmsg.payLoad + " from: " + receivedmsg.sender);
             } catch (ClassNotFoundException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             } catch (IOException e) {
                 try {
                     socket.close();
                 } catch (IOException e1) {
-                    // TODO Auto-generated catch block
                     e1.printStackTrace();
                 }
                 e.printStackTrace();

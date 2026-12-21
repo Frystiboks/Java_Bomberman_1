@@ -8,7 +8,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import MenuMVC.Game.Canvas.CanvasController;
-import MenuMVC.Game.Entities.Bomb;
 import MenuMVC.Game.Entities.Entity;
 import MenuMVC.Game.Entities.Player;
 import MenuMVC.Game.Entities.TimedEntity;
@@ -27,7 +26,6 @@ public class GameController {
     private ExecutorService collisionExecutor;
 
 
-    private int test;
 
 
 
@@ -99,7 +97,7 @@ public class GameController {
                 } catch (InterruptedException | ExecutionException e) {
                     e.printStackTrace();
                 }
-        }
+            }
     };
         gameLoop.start();
         
@@ -134,10 +132,8 @@ public class GameController {
                     break;
                 }
             } catch (InterruptedException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             } catch (ExecutionException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
             }

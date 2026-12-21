@@ -26,7 +26,6 @@ public class Server {
         ServerSocket serverSocket = new ServerSocket(8888);
         messageLog.add(new Message("Start of log", "Server", MessageType.BROADCAST));
 
-
         while (true) {
             Socket socket = serverSocket.accept();
             sockets.add(socket);
@@ -34,7 +33,6 @@ public class Server {
                 try {
                     con(socket);
                 } catch (Exception e) {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             });

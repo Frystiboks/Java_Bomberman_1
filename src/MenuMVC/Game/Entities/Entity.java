@@ -10,11 +10,9 @@ import javafx.scene.image.Image;
  * and render itself onto the canvas.
  */
 public abstract class Entity {
-    //protected Position position;
     protected Dimension dimension;
     protected Image image;
     private ImageStride imageStride;
-    //public Color background;
 
     public Entity() {
     }

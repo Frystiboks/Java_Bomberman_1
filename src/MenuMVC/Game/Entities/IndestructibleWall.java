@@ -11,7 +11,6 @@ public class IndestructibleWall extends Entity{
     public IndestructibleWall(Position position) {
         super.image = GameModel.wall;
         super.dimension = new Dimension(position, 32, 32);
-        //TODO Auto-generated constructor stub
     }
 
     @Override

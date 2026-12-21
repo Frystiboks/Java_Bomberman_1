@@ -38,14 +38,14 @@ public class ChatController {
             try {
                 client.sendMsg(x);
             } catch (IOException e) {
-                // TODO Auto-generated catch block
+                
                 e.printStackTrace();
             }}),
             (message, type) -> {
                 try {
                     client.sendMsg(message, type);
                 } catch (IOException e) {
-                    // TODO Auto-generated catch block
+                    
                     e.printStackTrace();
                 }
             })

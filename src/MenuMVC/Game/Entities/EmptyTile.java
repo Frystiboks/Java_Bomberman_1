@@ -8,7 +8,6 @@ public class EmptyTile extends Entity{
     public EmptyTile(Position position, String displayName) {
         super.image = GameModel.grass;
         super.dimension = new Dimension(position, 32, 32);
-        //TODO Auto-generated constructor stub
     }
 
     @Override

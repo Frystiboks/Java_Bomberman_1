@@ -2,6 +2,7 @@ package MenuMVC.Game.Canvas;
 
 import java.util.ArrayList;
 
+import MenuMVC.Game.Animations.Animatable;
 import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Entities.Entity;
 import MenuMVC.Game.Entities.Player;
@@ -29,7 +30,7 @@ public class CanvasController {
         view.drawCanvas(entities, players, dt);
     };
 
-    public void drawCanvas(AnimationContainer animations, double dt){
+    public void drawCanvas(AnimationContainer<Animatable> animations, double dt){
         view.drawCanvas(animations, dt);
     };
 

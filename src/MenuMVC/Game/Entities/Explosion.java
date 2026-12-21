@@ -2,7 +2,6 @@ package MenuMVC.Game.Entities;
 
 import java.util.ArrayList;
 
-import MenuMVC.Game.GameModel;
 import MenuMVC.Game.Animations.Animatable;
 import MenuMVC.Game.Animations.AnimationContainer;
 import MenuMVC.Game.Utilities.Dimension;
