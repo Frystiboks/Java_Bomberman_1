@@ -21,7 +21,10 @@ public class Server {
     List<ObjectOutputStream> outputs = Collections.synchronizedList(new ArrayList<>());
     List<String> userNames = Collections.synchronizedList(new ArrayList<>());
 
-
+    /**
+     * Starts the server on port 8888 binding it to the localhost interface
+     * @throws IOException
+     */
     public void start() throws IOException{
         ServerSocket serverSocket = new ServerSocket(8888);
         messageLog.add(new Message("Start of log", "Server", MessageType.BROADCAST));
@@ -40,8 +43,13 @@ public class Server {
         }
     }
 
-
-    public void con(Socket socket) throws IOException, ClassNotFoundException{
+    /**
+     * creates a connection loop for a new socket
+     * @param socket socket from a newly created connection to the server
+     * @throws IOException
+     * @throws ClassNotFoundException
+     */
+    private void con(Socket socket) throws IOException, ClassNotFoundException{
         ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
         outputs.add(out);
         ObjectInputStream  in  = new ObjectInputStream(socket.getInputStream());
@@ -85,11 +93,12 @@ public class Server {
             for (ObjectOutputStream out : outputs) {
                 out.writeObject(msg);
             }
+        }
             messageLog.add(msg);
             if (messageLog.size() > 20) {
                 messageLog.removeFirst();    
             }
-        }
+        
     }
 
     private void sendMsgLog(ObjectOutputStream out) throws IOException{
