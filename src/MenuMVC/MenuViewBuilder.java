@@ -1,5 +1,7 @@
 package MenuMVC;
 
+import java.util.function.Consumer;
+
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BorderPane;
@@ -9,15 +11,16 @@ import javafx.scene.layout.StackPane;
 public class MenuViewBuilder {
     private Region startRegion;
     private MenuModel model;
+    private final Consumer<Region> setMenu;
     /**
      * Initializes the MenuViewBuilder Class
      * @param model the model containing all data fields
      * @param startRegion the region used to create the first view.
      */
-    public MenuViewBuilder(MenuModel model, Region startRegion){
+    public MenuViewBuilder(MenuModel model, Region startRegion, Consumer<Region> setMenu){
         this.model = model;
         this.startRegion = startRegion;
-
+        this.setMenu = setMenu;
     }
     /**
      * Builds the root view
@@ -37,18 +40,12 @@ public class MenuViewBuilder {
             }
         });
 
-        setMenu(startRegion);
+        setMenu.accept(startRegion);
         bp.setCenter(stackPane);
 
         return bp;
     }
-    /**
-     * sets the menu region to the region in the parameter
-     * @param region that replaces the menu
-     */
-    public void setMenu(Region region){
-        model.menu.set(region);
-    }
+
     /**
      * sets the background
      * @param bgImg a background image

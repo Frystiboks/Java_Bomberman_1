@@ -8,7 +8,6 @@ import MenuMVC.Game.Utilities.ChatSetup;
 import MenuMVC.Game.Utilities.MessageType;
 import javafx.beans.property.ListProperty;
 import javafx.beans.property.StringProperty;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -25,7 +24,6 @@ import javafx.scene.layout.VBox;
 public class ChatViewBuilder {
     private Runnable setMenu;
     private VBox chatLog;
-    private ObservableList<StringProperty> messages;
     private ListProperty<String> usernames;
     //private Consumer<String[]> setChat;
     private ChatSetup setChat;
@@ -36,10 +34,9 @@ public class ChatViewBuilder {
      * @param messages log of all the messages
      * @param usernames list of all the usernames
      */
-    public ChatViewBuilder(Runnable setMenu, ObservableList<StringProperty> messages, ListProperty<String> usernames, ChatSetup setChat){
+    public ChatViewBuilder(Runnable setMenu, ListProperty<String> usernames, ChatSetup setChat){
         this.setMenu = setMenu;
         this.usernames = usernames;
-        this.messages = messages;
         this.setChat = setChat;
         //chatLog = new VBox(10);
     }
@@ -172,21 +169,13 @@ private VBox buildUserLog(){
     return userWrapper;
 }
 
-private void setMessages(StringProperty message){
+public void displayMessage(StringProperty message) {
     Label label = new Label();
 
     label.textProperty().bind(message);
 
     chatLog.getChildren().add(label);
-}
 
-public void addMessage(StringProperty message) {
-    Label label = new Label();
-
-    label.textProperty().bind(message);
-
-    chatLog.getChildren().add(label);
-    messages.add(message);
 }
 
 

@@ -23,21 +23,21 @@ public class MenuController {
     public MenuController(Scene scene){
         this.menuModel = new MenuModel();
         this.mainMenu = new MainMenuController(
-            () -> view.setMenu(settings.getView()),
-            () -> view.setMenu(chat.getView()),
-            () -> view.setMenu(menuModel.game.getCanvasView()),
+            () -> setMenu(settings.getView()),
+            () -> setMenu(chat.getView()),
+            () -> setMenu(menuModel.game.getCanvasView()),
             () -> menuModel.game.setUpGame());
-        this.view = new MenuViewBuilder(menuModel, mainMenu.getView());
+        this.view = new MenuViewBuilder(menuModel, mainMenu.getView(), x -> setMenu(x));
         this.settings = new SettingsController(
             this::setBg,
-            () -> view.setMenu(mainMenu.getView()),
+            () -> setMenu(mainMenu.getView()),
             this::setArena
         );
         this.chat = new ChatController(
-            () -> view.setMenu(mainMenu.getView()),
-            x -> view.setMenu(x));
+            () -> setMenu(mainMenu.getView()),
+            x -> setMenu(x));
         
-        menuModel.game.setMainMenu(() -> view.setMenu(mainMenu.getView()));
+        menuModel.game.setMainMenu(() -> setMenu(mainMenu.getView()));
 
     }
     
@@ -67,5 +67,13 @@ public class MenuController {
 
     public void close(){
         chat.close();
+    }
+
+    /**
+     * sets the menu region to the region in the parameter
+     * @param region that replaces the menu
+     */
+    public void setMenu(Region region){
+        menuModel.menu.set(region);
     }
 }

@@ -5,6 +5,7 @@ import java.net.UnknownHostException;
 import java.util.function.Consumer;
 
 import MenuMVC.Game.Utilities.Client;
+import javafx.beans.property.StringProperty;
 import javafx.scene.layout.Region;
 
 public class ChatController {
@@ -20,7 +21,6 @@ public class ChatController {
         model = new ChatModel();
         view = new ChatViewBuilder(
         setMenu,
-        model.messages,
         model.chatUsers,
         this::chatClientSetup);
 
@@ -31,7 +31,7 @@ public class ChatController {
         //model.chatUsers.add(connInfo[0]);
         model.chatUsers.clear();
         model.messages.clear();
-        Client client = new Client(connInfo, model.chatUsers, x -> view.addMessage(x));
+        Client client = new Client(connInfo, model.chatUsers, x -> addMessage(x));
         client.start();
         setChat.accept(
             view.buildChat((x -> {
@@ -64,5 +64,10 @@ public class ChatController {
         if (client != null) {
             client.close();
         }
+    }
+
+    public void addMessage(StringProperty message) {
+        model.messages.add(message);
+        view.displayMessage(message);
     }
 }
